@@ -1,15 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html ng-app="campus360">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <script src="node_modules/angular/angular.min.js"></script>
+    <script src="js/app.js"></script>
+    <title>College Dashboard</title>
 </head>
-<body>
-    <h1>Ann mariya varghese</h1>
-    <h2>ROLL NO:16</h2>
-    <p>Fisat</p>
-    <p>Computer Application</p>
-    <p>Masters in computer application</p>
+<body ng-controller ="dashboardcontroller">
+<input type="text" ng-model="collegename"><br><br>
+ 
+    <h1>{{collegename}}</h1>
+    <input type="text" ng-model="totalStudents"><br><br>
+    <button ng-click="totalStudents= totalStudents+1">Add Student</button>
+    <p>Total Students : {{totalStudents}}</p>
+    <input type="text" ng-model="totalFaculty"><br><br>
+    <button ng-click="totalFaculty= totalFaculty+1">Add Faculty</button>
+    <p>Total Faculty : {{totalFaculty}}</p>
+         
+    <h2>student list</h2>
+
+    <ul>
+    <li ng-repeat="student in students">
+
+        {{student}}
+
+    </li>
+    </ul>
+
 </body>
 </html>
