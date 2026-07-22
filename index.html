@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html ng-app="campus360">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,9 +10,9 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body ng-controller ="dashboardcontroller">
-<input type="text" ng-model="collegename"><br><br>
- 
+<body ng-controller="dashboardcontroller">
+    <input type="text" ng-model="collegename"><br><br>
+
     <h1>{{collegename}}</h1>
     <input type="text" ng-model="totalStudents"><br><br>
     <button ng-click="totalStudents= totalStudents+1">Add Student</button>
@@ -21,22 +22,22 @@
 
     <input type="text" ng-model="totalFaculty"><br><br>
     <button ng-click="totalFaculty= totalFaculty+1">Add Faculty</button>
-    
+
     <p ng-style="{
     
         'color': totalFaculty >= 100 ? 'green' : 'red',
         'font-size':'25px',
         'font-weight':'bold'}">Total Faculty : {{totalFaculty}}</p>
-         
+
     <h2>student list</h2>
     <div ng-if=" !showDashboard"></div>
     <ul ng-hide="showStudents">
 
-    <li ng-repeat="student in students">
+        <li ng-repeat="student in students">
 
-        {{student}}
+            {{student}}
 
-    </li>
+        </li>
     </ul>
 
     <hr>
@@ -48,7 +49,7 @@
     <p>currency : {{fees}}</p>
     <p>date : {{today | date:'dd/MM/yyyy'}}</p>
     <p>number : {{fees | number:2}}</p>
-  
+
 
     <hr>
 
@@ -58,13 +59,54 @@
 
     <br><br>
 
-    <select ng-model="selectedDepartments" 
-            ng-options="department for department in departments"></select>
+    <select ng-model="selectedDepartments" ng-options="department for department in departments"></select>
 
 
-            <p>Select Department : {{selectedDepartments}}</p>
+    <p>Select Department : {{selectedDepartments}}</p>
 
 
+    <hr>
+
+    <h2>Department Info</h2>
+
+    <div ng-switch="selectedDepartments">
+
+        <div ng-switch-when="CSE">
+            <h3>Computer Science and Engineering</h3>
+            <p>The Department of Computer Science and Engineering (CSE) focuses on programming, software development,
+                artificial intelligence, data science, networking, and computer systems.</p>
+        </div>
+
+        <div ng-switch-when="MCA">
+            <h3>Master of Computer Applications</h3>
+            <p>The Master of Computer Applications (MCA) department provides advanced knowledge in software development,
+                database management, cloud computing, web technologies, and application development.</p>
+        </div>
+
+        <div ng-switch-when="MBA">
+            <h3>Master of Business Administration</h3>
+            <p>The Master of Business Administration (MBA) department develops skills in management, finance, marketing,
+                human resources, entrepreneurship, and business strategy.</p>
+        </div>
+
+        <div ng-switch-when="IMCA">
+            <h3>Integrated Master of Computer Applications</h3>
+            <p>The Integrated MCA (IMCA) department offers a comprehensive program combining undergraduate and
+                postgraduate studies in computer applications, programming, software engineering, and emerging
+                technologies.</p>
+        </div>
+
+        <div ng-switch-when="BCA">
+            <h3>Bachelor of Computer Applications</h3>
+            <p>The Bachelor of Computer Applications (BCA) department provides a strong foundation in programming,
+                databases, web development, computer networks, and software development.</p>
+        </div>
+
+        <div ng-switch-default>
+            <h3>Select a Department</h3>
+        </div>
+
+    </div>
 </body>
 
 </html>
