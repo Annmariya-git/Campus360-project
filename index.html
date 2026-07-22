@@ -19,8 +19,9 @@
     <p>Total Faculty : {{totalFaculty}}</p>
          
     <h2>student list</h2>
+    <div ng-if="showDashboard = !showDashboard"></div>
+    <ul ng-hide="showStudents">
 
-    <ul>
     <li ng-repeat="student in students">
 
         {{student}}
