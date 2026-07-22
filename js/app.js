@@ -17,6 +17,13 @@ app.controller("dashboardcontroller",function($scope){
 
     $scope.today = new Date();
 
+    $scope.departments=[
+       "CSE","MCA","MBA","IMCA","BCA"
+
+    ];
+
+    $scope.selectedDepartments = "MCA";
+
     $scope.addstudent=function(){
 
     $scope.totalStudents++;
